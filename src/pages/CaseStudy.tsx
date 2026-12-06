@@ -35,7 +35,7 @@ export function CaseStudy() {
   return (
     <article>
       <ReadingProgress target={storyRef} />
-      <ProjectBar project={project} projects={publishedProjects} position={position} />
+      <ProjectBar project={project} projects={publishedProjects} />
       <header className="container-page">
         <div className="mt-8 flex flex-wrap items-center gap-3 load-in">
           <p className="eyebrow">{subtitle || `Case study ${number(position)}`}</p>

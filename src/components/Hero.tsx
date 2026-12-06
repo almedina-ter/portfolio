@@ -1,13 +1,10 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router'
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { site } from '../content/site'
 import { clamp, subscribeScroll } from '../lib/motion'
-import { scrollToId } from '../lib/scroll'
 import { HeroOrbit } from './HeroOrbit'
-import { TextRing } from './TextRing'
 import { SplitHeading } from './SplitHeading'
-import { ToolsMarquee } from './ToolsMarquee'
 import { Availability } from './SiteNav'
 
 const delay = (ms: number) => ({ '--load-delay': `${ms}ms` }) as CSSProperties
@@ -35,7 +32,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-labelledby="hero-heading"
-      className="relative container-page pt-14 pb-16 sm:pt-20 lg:flex lg:min-h-[max(100dvh,54rem)] lg:flex-col lg:justify-between lg:pt-28 lg:pb-20"
+      className="relative container-page pt-14 pb-16 sm:pt-20 lg:pt-28 lg:pb-16"
     >
       <div className="hero-drift grid items-stretch gap-x-10 min-[1440px]:grid-cols-[minmax(0,1fr)_auto]">
         <div className="flex flex-col min-[1440px]:min-h-[16.5rem] min-[1440px]:justify-center">
@@ -48,35 +45,18 @@ export function Hero() {
         <HeroOrbit className="load-in hidden w-[16.5rem] self-start min-[1440px]:block" delay={650} />
       </div>
 
-      <div className="hero-drift mt-14 lg:mt-0">
+      <div className="hero-drift mt-14 lg:mt-20">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
           <div className="max-w-prose load-in" style={delay(480)}>
             <p className="text-lede whitespace-pre-line text-ink-muted">{site.intro}</p>
             <Availability className="mt-5 lg:hidden" />
           </div>
           <div className="flex flex-wrap gap-3 load-in" style={delay(600)}>
-            <button type="button" onClick={() => scrollToId('work')} className="btn-primary">
-              View selected work <ArrowDown aria-hidden="true" className="size-4" />
-            </button>
-            <Link to="/contact" className="btn-secondary">
-              Get in touch <ArrowRight aria-hidden="true" className="size-4" />
+            <Link to="/contact" className="btn-primary">
+              Let’s talk <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
         </div>
-      </div>
-
-      <ToolsMarquee className="mt-14 lg:mt-0" />
-
-      <div className="mt-14 flex justify-center lg:mt-0">
-        <button
-          type="button"
-          aria-label="Scroll to selected work"
-          onClick={() => scrollToId('work')}
-          className="load-in w-[10rem] rounded-full"
-          style={delay(1100)}
-        >
-          <TextRing label="SCROLL" className="w-full" />
-        </button>
       </div>
     </section>
   )

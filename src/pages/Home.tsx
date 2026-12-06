@@ -3,6 +3,7 @@ import { ContactSection } from '../components/ContactSection'
 import { Hero } from '../components/Hero'
 import { ProjectCard } from '../components/ProjectCard'
 import { SectionHeader } from '../components/SectionHeader'
+import { ToolsMarquee } from '../components/ToolsMarquee'
 import { useDocumentMeta } from '../lib/useDocumentMeta'
 
 export function Home() {
@@ -19,7 +20,6 @@ export function Home() {
           id="work-heading"
           eyebrow="Selected work"
           title="Case studies"
-          aside={<p className="text-sm text-ink-subtle tabular-nums">{String(work.length).padStart(2, '0')} projects</p>}
         />
         {work.length ? (
           <ul className="grid gap-6 md:grid-cols-2 lg:gap-8 xl:grid-cols-3">
@@ -33,6 +33,8 @@ export function Home() {
           <p className="text-ink-muted">Case studies are on their way.</p>
         )}
       </section>
+
+      <ToolsMarquee className="pb-section" />
 
       <ContactSection />
     </>

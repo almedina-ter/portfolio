@@ -12,7 +12,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0')
  * invisible: no fill and no line. When it is stuck it picks up a soft blurred fill and a hairline.
  * On phones it sits under the site header and shrinks to a back link and the three buttons.
  */
-export function ProjectBar({ project, projects, position }: { project: Project; projects: Project[]; position: number }) {
+export function ProjectBar({ project, projects }: { project: Project; projects: Project[] }) {
   const ref = useRef<HTMLDivElement>(null)
   const [stuck, setStuck] = useState(false)
 
@@ -67,7 +67,7 @@ export function ProjectBar({ project, projects, position }: { project: Project; 
         {projects.length > 1 && (
           <nav aria-label="Projects" className="flex items-center gap-1.5">
             <span className="mr-2 hidden text-sm text-ink-subtle tabular-nums sm:inline">
-              Project {number(position)} of {number(projects.length - 1)}
+              Read next
             </span>
             {projects.map((item, i) => {
               const current = item.slug === project.slug

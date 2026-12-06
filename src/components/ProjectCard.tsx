@@ -65,12 +65,7 @@ export function ProjectCard({ project, index, headingLevel: Heading = 'h3', clas
           <span className="card-badge inline-flex items-center rounded-full px-3 py-1 text-xs font-medium">
             {project.role}
           </span>
-          <span className="flex items-center gap-2">
-            <SampleTag show={project.sample === true} />
-            <span aria-hidden="true" className="font-number text-xs text-ink-subtle">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-          </span>
+          <SampleTag show={project.sample === true} />
         </p>
 
         <Heading className="mt-4 font-display text-[1.75rem] leading-tight text-balance">

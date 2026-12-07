@@ -30,7 +30,7 @@ export function ProjectBar({ project, projects }: { project: Project; projects: 
   return (
     <div
       ref={ref}
-      className={`sticky top-16 z-20 mt-5 border-b transition-[background-color,border-color] duration-(--duration-ui) lg:top-0 lg:mt-11 ${
+      className={`sticky top-16 z-20 mt-5 border-b transition-[background-color,border-color] duration-(--duration-ui) lg:top-0 lg:mt-6 ${
         stuck ? 'border-line bg-paper' : 'border-transparent bg-paper/0'
       }`}
     >

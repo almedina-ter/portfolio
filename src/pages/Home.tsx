@@ -15,7 +15,7 @@ export function Home() {
     <>
       <Hero />
 
-      <section id="work" aria-labelledby="work-heading" className="relative container-page scroll-mt-20 py-section pt-0 lg:pt-6">
+      <section id="work" aria-labelledby="work-heading" className="relative container-page scroll-mt-20 pb-12 lg:pb-14">
         <SectionHeader
           id="work-heading"
           eyebrow="Selected work"
@@ -34,9 +34,9 @@ export function Home() {
         )}
       </section>
 
-      <ToolsMarquee className="pb-section" />
+      <ToolsMarquee className="pb-12 lg:pb-14" />
 
-      <ContactSection />
+      <ContactSection tight />
     </>
   )
 }

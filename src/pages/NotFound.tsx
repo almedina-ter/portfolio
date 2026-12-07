@@ -4,7 +4,7 @@ import { useDocumentMeta } from '../lib/useDocumentMeta'
 export function NotFound() {
   useDocumentMeta('Page not found')
   return (
-    <div className="container-page pt-20 pb-section lg:pt-28">
+    <div className="container-page pt-20 pb-section lg:pt-10">
       <p className="eyebrow">404</p>
       <h1 className="mt-6 font-display text-title">This page doesn&rsquo;t exist.</h1>
       <p className="mt-6 max-w-prose text-lede text-ink-muted">The link may be out of date, or the project may have moved.</p>

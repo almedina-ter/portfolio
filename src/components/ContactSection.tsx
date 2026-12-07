@@ -10,9 +10,9 @@ import { HeroOrbit } from './HeroOrbit'
  * Pages end their last section with bottom spacing, so this only adds its own below;
  * pass `className="pt-section"` where nothing above provides it.
  */
-export function ContactSection({ className = '' }: { className?: string }) {
+export function ContactSection({ className = '', tight = false }: { className?: string; tight?: boolean }) {
   return (
-    <section aria-labelledby="contact-cta-heading" className={`container-page pb-section ${className}`}>
+    <section aria-labelledby="contact-cta-heading" className={`container-page ${tight ? 'pb-12 lg:pb-16' : 'pb-section'} ${className}`}>
       <Reveal
         variant="panel"
         className="relative rounded-lg bg-ink px-6 py-14 text-paper [&_:focus-visible]:outline-paper sm:px-12 lg:px-16 lg:py-20"

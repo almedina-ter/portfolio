@@ -28,9 +28,22 @@ export function CaseStudy() {
 
   const position = publishedProjects.indexOf(project)
   const next = publishedProjects.length > 1 ? publishedProjects[(position + 1) % publishedProjects.length] : null
+  // Top-level sections count 01, 02, 03. Sub-sections count from their parent: 03.1, 03.2.
+  const numbers = project.sections.reduce<{ top: number; sub: number; labels: string[] }>(
+    (acc, section) => {
+      const top = section.nested && acc.top > 0 ? acc.top : acc.top + 1
+      const sub = section.nested && acc.top > 0 ? acc.sub + 1 : 0
+      const label = String(top).padStart(2, '0') + (sub ? `.${sub}` : '')
+      return { top, sub, labels: [...acc.labels, label] }
+    },
+    { top: 0, sub: 0, labels: [] },
+  ).labels
   const delay = (ms: number) => ({ '--load-delay': `${ms}ms` }) as CSSProperties
   // The header shows only the first sentence of the summary; cards keep the full text.
-  const sentences = (project.summary ?? '').split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 1)
+  const sentences = (project.summary ?? '')
+    .split(/(?<=[.!?])\s+/)
+    .filter(Boolean)
+    .slice(0, 1)
 
   return (
     <article>
@@ -134,9 +147,9 @@ export function CaseStudy() {
               />
             </Reveal>
           </div>
-          <div className="mt-12 space-y-16 lg:mt-14 lg:space-y-24">
+          <div className="mt-10 space-y-10 lg:mt-12 lg:space-y-14">
             {project.sections.map((section, index) => (
-              <CaseStudySection key={section.id} section={section} index={index} slug={project.slug} />
+              <CaseStudySection key={section.id} section={section} number={numbers[index]} slug={project.slug} />
             ))}
           </div>
         </div>

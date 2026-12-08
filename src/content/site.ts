@@ -15,7 +15,7 @@ export const site: SiteConfig = {
 
   headline: 'Thoughtful design.\nMeaningful solutions.',
   intro:
-    'I am Almedina, a Product Designer, specialising in digital product design, design systems, brand identities and creating your digital story.',
+    'I\u2019m Almedina, a Product Designer working across UI/UX, AI-powered experiences, design systems and brand identities.',
 
   // e.g. 'hello@yourname.com'
   email: 'termkollialmedina01@gmail.com',

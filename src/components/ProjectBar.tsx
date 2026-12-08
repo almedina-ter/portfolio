@@ -10,10 +10,8 @@ import { subscribeScroll } from '../lib/motion'
  * invisible: no fill and no line. When it is stuck it picks up a soft blurred fill and a hairline.
  * On phones it sits under the site header and shrinks to a back link and the two arrow buttons.
  */
-// Icon only at rest. On hover or keyboard focus the label slides open beside the arrow.
-const switchLink = 'btn-secondary group min-h-10 px-3 text-sm'
-const switchLabel =
-  'grid grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] duration-300 ease-out group-hover:grid-cols-[1fr] group-hover:opacity-100 group-focus-visible:grid-cols-[1fr] group-focus-visible:opacity-100 motion-reduce:transition-none'
+// Plain text links with an arrow, no button chrome.
+const switchLink = 'inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-ink'
 
 export function ProjectBar({ project, projects }: { project: Project; projects: Project[] }) {
   const position = projects.indexOf(project)
@@ -70,25 +68,19 @@ export function ProjectBar({ project, projects }: { project: Project; projects: 
           </ol>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-5">
           {previous && (
-            <Link to={`/work/${previous.slug}`} aria-label="View previous project" className={switchLink}>
-              <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
-              <span className={switchLabel}>
-                <span className="overflow-hidden whitespace-nowrap">
-                  <span className="pl-2">View previous project</span>
-                </span>
-              </span>
+            <Link to={`/work/${previous.slug}`} className={switchLink}>
+              <ArrowLeft aria-hidden="true" className="size-4" />
+              Previous
+              <span className="sr-only"> project</span>
             </Link>
           )}
           {next && (
-            <Link to={`/work/${next.slug}`} aria-label="View next project" className={switchLink}>
-              <span className={switchLabel}>
-                <span className="overflow-hidden whitespace-nowrap">
-                  <span className="pr-2">View next project</span>
-                </span>
-              </span>
-              <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+            <Link to={`/work/${next.slug}`} className={switchLink}>
+              Next
+              <span className="sr-only"> project</span>
+              <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           )}
         </div>

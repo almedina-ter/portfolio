@@ -9,7 +9,7 @@ import { SplitHeading } from './SplitHeading'
 
 interface CaseStudySectionProps {
   section: Section
-  index: number
+  number: string
   slug: string
 }
 
@@ -20,7 +20,7 @@ function Intro({ text }: { text?: string }) {
 /** Stacked design items: text and supporting points above a full-width image. */
 function StackedItems({ items, hintBase }: { items: DesignItem[]; hintBase: string }) {
   return (
-    <ol className="space-y-16 lg:space-y-20">
+    <ol className="space-y-12 lg:space-y-14">
       {items.map((item, i) => (
         <li key={i}>
           {(item.title || item.rationale || (item.points && item.points.length > 0)) && (
@@ -87,23 +87,23 @@ function ChallengeItems({ items }: { items: { challenge: string; opportunity: st
 }
 
 /** One case-study section. The layout adapts to the kind of content. */
-export function CaseStudySection({ section, index, slug }: CaseStudySectionProps) {
+export function CaseStudySection({ section, number, slug }: CaseStudySectionProps) {
   const headingId = `${section.id}-heading`
   const assetFolder = `images/projects/${slug}`
 
   return (
     <section id={section.id} aria-labelledby={headingId} className="scroll-mt-32 lg:scroll-mt-24">
-      <Reveal variant="fade" className="rule-draw rule-draw-top pt-8 lg:pt-10">
+      <Reveal variant="fade" className="rule-draw rule-draw-top pt-6 lg:pt-7">
         <p className="eyebrow flex gap-3">
           <span aria-hidden="true" className="font-number">
-            {String(index + 1).padStart(2, '0')}
+            {number}
           </span>
           {section.label}
         </p>
-        <SplitHeading as="h2" id={headingId} text={section.heading} delay={60} inView className="mt-4 font-display text-heading" />
+        <SplitHeading as="h2" id={headingId} text={section.heading} delay={60} inView className="mt-3 font-display text-heading" />
       </Reveal>
 
-      <Reveal delay={160} className="mt-8 space-y-8 lg:mt-10">
+      <Reveal delay={160} className="mt-6 space-y-6 lg:mt-7">
         {section.kind === 'text' && (
           <>
             <div className="space-y-5 text-ink-muted [&>p:first-child]:text-lede [&>p:first-child]:text-ink">
@@ -212,10 +212,7 @@ export function CaseStudySection({ section, index, slug }: CaseStudySectionProps
               className={section.steps.some((step) => step.media) ? 'space-y-12' : 'grid gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3'}
             >
               {section.steps.map((step, i) => (
-                <li
-                  key={i}
-                  className={step.media ? 'grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10' : ''}
-                >
+                <li key={i} className={step.media ? 'grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10' : ''}>
                   <div>
                     <p className="font-number text-xs text-ink-subtle">Step {String(i + 1).padStart(2, '0')}</p>
                     <h3 className="mt-3 text-xl font-medium">{step.title}</h3>
@@ -224,7 +221,11 @@ export function CaseStudySection({ section, index, slug }: CaseStudySectionProps
                   {step.media && (
                     <Reveal variant="media" className="overflow-hidden rounded-lg">
                       <div className="reveal-zoom">
-                        <Media asset={step.media} sizes="(min-width: 768px) 45vw, 100vw" hint={`public/${assetFolder}/process-${i + 1}.webp`} />
+                        <Media
+                          asset={step.media}
+                          sizes="(min-width: 768px) 45vw, 100vw"
+                          hint={`public/${assetFolder}/process-${i + 1}.webp`}
+                        />
                       </div>
                     </Reveal>
                   )}
@@ -242,42 +243,42 @@ export function CaseStudySection({ section, index, slug }: CaseStudySectionProps
             {section.layout === 'stacked' ? (
               <StackedItems items={section.items} hintBase={`${assetFolder}/${section.id}`} />
             ) : (
-            <ol className="space-y-12">
-              {section.items.map((item, i) => (
-                <li key={i} className={item.media ? 'grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10' : undefined}>
-                  <div>
-                    <h3 className="text-xl font-medium">
-                      <span aria-hidden="true" className="mr-3 font-number text-xs text-ink-subtle">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 text-ink-muted">{item.rationale}</p>
-                    {item.points && item.points.length > 0 && (
-                      <ul className="mt-4 space-y-2 text-[0.9375rem] text-ink-muted">
-                        {item.points.map((point, j) => (
-                          <li key={j} className="flex gap-3">
-                            <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent" />
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
+              <ol className="space-y-12">
+                {section.items.map((item, i) => (
+                  <li key={i} className={item.media ? 'grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10' : undefined}>
+                    <div>
+                      <h3 className="text-xl font-medium">
+                        <span aria-hidden="true" className="mr-3 font-number text-xs text-ink-subtle">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 text-ink-muted">{item.rationale}</p>
+                      {item.points && item.points.length > 0 && (
+                        <ul className="mt-4 space-y-2 text-[0.9375rem] text-ink-muted">
+                          {item.points.map((point, j) => (
+                            <li key={j} className="flex gap-3">
+                              <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent" />
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    {item.media && (
+                      <Reveal variant="media" className="overflow-hidden rounded-lg">
+                        <div className="reveal-zoom">
+                          <Media
+                            asset={item.media}
+                            sizes="(min-width: 768px) 45vw, 100vw"
+                            hint={`public/${assetFolder}/${section.id}-${i + 1}.webp`}
+                          />
+                        </div>
+                      </Reveal>
                     )}
-                  </div>
-                  {item.media && (
-                    <Reveal variant="media" className="overflow-hidden rounded-lg">
-                      <div className="reveal-zoom">
-                        <Media
-                          asset={item.media}
-                          sizes="(min-width: 768px) 45vw, 100vw"
-                          hint={`public/${assetFolder}/${section.id}-${i + 1}.webp`}
-                        />
-                      </div>
-                    </Reveal>
-                  )}
-                </li>
-              ))}
-            </ol>
+                  </li>
+                ))}
+              </ol>
             )}
           </>
         )}
@@ -354,7 +355,9 @@ export function CaseStudySection({ section, index, slug }: CaseStudySectionProps
               {section.items.map((item, i) => (
                 <li key={i}>
                   {item.value && <p className="font-display text-[2.75rem] leading-none">{item.value}</p>}
-                  <p className={`${item.value ? 'mt-3' : section.items.some((entry) => entry.value) ? 'sm:pt-14' : ''} text-ink-muted`}>{item.detail}</p>
+                  <p className={`${item.value ? 'mt-3' : section.items.some((entry) => entry.value) ? 'sm:pt-14' : ''} text-ink-muted`}>
+                    {item.detail}
+                  </p>
                 </li>
               ))}
             </Reveal>

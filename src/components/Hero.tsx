@@ -29,28 +29,25 @@ export function Hero() {
   }, [])
 
   return (
-    <section
-      ref={sectionRef}
-      aria-labelledby="hero-heading"
-      className="relative container-page pt-14 pb-10 sm:pt-20 lg:pt-10 lg:pb-12"
-    >
+    <section ref={sectionRef} aria-labelledby="hero-heading" className="relative container-page pt-10 pb-10 sm:pt-14 lg:pt-2 lg:pb-12">
       <div className="hero-drift relative">
         <div className="flex flex-col">
-          <p className="eyebrow load-in">
-            {site.role}
-            {site.location ? ` · ${site.location}` : ''}
-          </p>
-          <SplitHeading id="hero-heading" text={site.headline} delay={120} className="mt-6 font-display text-display leading-[1.16]" />
+          <SplitHeading
+            id="hero-heading"
+            text={site.headline}
+            delay={120}
+            className="font-[family-name:var(--font-headline)] text-display leading-[1.16]"
+          />
         </div>
         <HeroOrbit className="load-in absolute top-0 right-0 hidden w-[16.5rem] min-[1440px]:block" delay={650} />
       </div>
 
-      <div className="hero-drift mt-10 lg:mt-8">
+      <div className="hero-drift mt-6 flex flex-col gap-6 lg:mt-5 lg:flex-row lg:items-center lg:gap-10">
         <div className="max-w-prose load-in" style={delay(480)}>
           <p className="text-lede whitespace-pre-line text-ink-muted">{site.intro}</p>
           <Availability className="mt-5 lg:hidden" />
         </div>
-        <div className="mt-6 flex flex-wrap gap-3 load-in" style={delay(600)}>
+        <div className="flex shrink-0 flex-wrap gap-3 load-in" style={delay(600)}>
           <Link to="/contact" className="btn-primary">
             Let’s talk <ArrowRight aria-hidden="true" className="size-4" />
           </Link>

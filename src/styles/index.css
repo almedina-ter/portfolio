@@ -5,7 +5,6 @@
 @theme {
   --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-headline: 'Syne Variable', var(--font-sans);
   --font-number: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
 
   --color-paper: #f5f3ef;

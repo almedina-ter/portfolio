@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ChevronLeft } from 'lucide-react'
+import { ArrowRight, ChevronLeft } from 'lucide-react'
 import type { Project } from '../content/types'
 import { subscribeScroll } from '../lib/motion'
-
-const number = (index: number) => String(index + 1).padStart(2, '0')
 
 /**
  * The breadcrumb and the project switcher. It sits in the page like any other row, and once the
@@ -13,6 +11,8 @@ const number = (index: number) => String(index + 1).padStart(2, '0')
  * On phones it sits under the site header and shrinks to a back link and the three buttons.
  */
 export function ProjectBar({ project, projects }: { project: Project; projects: Project[] }) {
+  const position = projects.indexOf(project)
+  const next = projects.length > 1 ? projects[(position + 1) % projects.length] : null
   const ref = useRef<HTMLDivElement>(null)
   const [stuck, setStuck] = useState(false)
 
@@ -64,28 +64,11 @@ export function ProjectBar({ project, projects }: { project: Project; projects: 
           </ol>
         </nav>
 
-        {projects.length > 1 && (
-          <nav aria-label="Projects" className="flex items-center gap-1.5">
-            <span className="mr-2 hidden text-sm text-ink-subtle tabular-nums sm:inline">
-              Read next
-            </span>
-            {projects.map((item, i) => {
-              const current = item.slug === project.slug
-              return (
-                <Link
-                  key={item.slug}
-                  to={`/work/${item.slug}`}
-                  aria-label={`${item.title}${current ? ' (current project)' : ''}`}
-                  aria-current={current ? 'page' : undefined}
-                  className={`inline-flex size-10 items-center justify-center rounded-full border font-number text-xs transition-colors duration-(--duration-micro) ${
-                    current ? 'border-ink bg-ink text-paper' : 'border-line-strong text-ink-muted hover:border-ink hover:text-ink'
-                  }`}
-                >
-                  {number(i)}
-                </Link>
-              )
-            })}
-          </nav>
+        {next && (
+          <Link to={`/work/${next.slug}`} className="btn-secondary min-h-10 shrink-0 gap-2 px-4 text-sm">
+            Next project
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
         )}
       </div>
     </div>

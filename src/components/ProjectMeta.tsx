@@ -26,7 +26,7 @@ export function ProjectMeta({ project }: { project: Project }) {
   return (
     <>
     <dl
-      className={`grid grid-cols-2 gap-x-6 gap-y-6 border-y border-line py-8 sm:grid-cols-3 ${
+      className={`grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 sm:grid-cols-3 lg:grid-cols-2 ${
         wideColumns[rows.length + (project.website ? 1 : 0)] ?? 'xl:grid-cols-6'
       }`}
     >
@@ -61,18 +61,18 @@ export function ProjectMeta({ project }: { project: Project }) {
       )}
     </dl>
     {project.teams && project.teams.length > 0 && (
-      <section aria-labelledby="team-structure" className="mt-12">
+      <section aria-labelledby="team-structure" className="mt-5">
         <h2 id="team-structure" className="eyebrow">
           Team structure
         </h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+        <ul className="mt-3 grid gap-3 sm:grid-cols-3">
           {project.teams.map((team) => (
-            <li key={team.name} className="rounded-lg border border-line bg-surface/60 p-6">
-              <p className="font-display text-[2.75rem] leading-none tabular-nums">
+            <li key={team.name} className="rounded-lg border border-line bg-surface/60 p-4">
+              <p className="font-display text-[2rem] leading-none tabular-nums">
                 <CountUp value={team.count} duration={900} />
               </p>
-              <p className="mt-3 text-sm text-ink-muted">{team.unit}</p>
-              <p className="mt-6 border-t border-line pt-4 font-medium">{team.name}</p>
+              <p className="mt-2 text-sm text-ink-muted">{team.unit}</p>
+              <p className="mt-4 border-t border-line pt-3 font-medium">{team.name}</p>
             </li>
           ))}
         </ul>

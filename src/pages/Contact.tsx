@@ -14,12 +14,14 @@ export function Contact() {
   useDocumentMeta('Contact', `Get in touch with ${site.name} about product design roles and projects.`)
 
   return (
-    <div className="container-page relative pt-14 pb-section lg:pt-24">
-      <HeroOrbit className="load-in absolute top-24 right-[var(--spacing-gutter)] hidden w-[8.5rem] lg:block" markClass="h-[1.9rem]" delay={500} />
+    <div className="container-page relative pt-14 pb-section lg:pt-10">
+      <HeroOrbit className="load-in absolute top-10 right-[var(--spacing-gutter)] hidden w-[8.5rem] lg:block" markClass="h-[1.9rem]" delay={500} />
       <p className="eyebrow load-in">Contact</p>
       <SplitHeading text="Let’s talk." className="mt-6 max-w-[16ch] font-display text-display text-balance" />
       <p className="mt-8 max-w-prose text-lede text-ink-muted load-in" style={{ '--load-delay': '300ms' } as CSSProperties}>
-        I&rsquo;m glad to hear about product design roles and collaborations. Email is the quickest way to reach me.
+        I&rsquo;m glad to hear about product design roles and collaborations.
+        <br />
+        Email is the quickest way to reach me.
       </p>
       <Availability className="mt-6 load-in [--load-delay:400ms]" />
 

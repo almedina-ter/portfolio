@@ -29,26 +29,27 @@ export function CaseStudy() {
   const position = publishedProjects.indexOf(project)
   const next = publishedProjects.length > 1 ? publishedProjects[(position + 1) % publishedProjects.length] : null
   const delay = (ms: number) => ({ '--load-delay': `${ms}ms` }) as CSSProperties
-  const number = (index: number) => String(index + 1).padStart(2, '0')
-  const subtitle = project.type
+  // The header shows only the first sentence of the summary; cards keep the full text.
+  const sentences = (project.summary ?? '').split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 1)
 
   return (
     <article>
       <ReadingProgress target={storyRef} />
       <ProjectBar project={project} projects={publishedProjects} />
       <header className="container-page">
-        <div className="mt-8 flex flex-wrap items-center gap-3 load-in">
-          <p className="eyebrow">{subtitle || `Case study ${number(position)}`}</p>
-          <SampleTag show={project.sample === true} />
+        {project.sample === true && (
+          <div className="mt-6 flex flex-wrap items-center gap-3 load-in">
+            <SampleTag />
+          </div>
+        )}
+        <SplitHeading text={project.title} delay={100} className={`${project.sample === true ? 'mt-4' : 'mt-8'} font-display text-title`} />
+        <div className={`mt-4 text-lede load-in ${project.summary ? 'text-ink-muted' : 'text-ink-subtle'}`} style={delay(380)}>
+          {sentences.length ? sentences.map((sentence) => <p key={sentence}>{sentence}</p>) : <p>Description coming soon.</p>}
         </div>
-        <SplitHeading text={project.title} delay={100} className="mt-5 font-display text-title" />
-        <p className={`mt-6 text-lede load-in ${project.summary ? 'text-ink-muted' : 'text-ink-subtle'}`} style={delay(380)}>
-          {project.summary || 'Description coming soon.'}
-        </p>
-        <div className="mt-12 load-in" style={delay(500)}>
-          <ProjectMeta project={project} />
-        </div>
-        <nav aria-label="Sections" className="-mx-gutter mt-6 overflow-x-auto px-gutter [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
+        <nav
+          aria-label="Sections"
+          className="-mx-gutter mt-6 overflow-x-auto px-gutter [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
+        >
           <ul className="flex gap-2 pb-1">
             {project.sections.map((section) => (
               <li key={section.id} className="shrink-0">
@@ -64,58 +65,45 @@ export function CaseStudy() {
           </ul>
         </nav>
       </header>
-
-      <Reveal variant="media" className="container-page mt-10" delay={250}>
-        <Media
-          asset={project.hero}
-          priority
-          parallax="zoom"
-          sizes="(min-width: 1024px) 75vw, 100vw"
-          hint={`public/images/projects/${project.slug}/hero.webp`}
-        />
-      </Reveal>
-
-      <div ref={storyRef} className="container-page mt-16 grid gap-12 lg:mt-24 lg:grid-cols-[11rem_minmax(0,1fr)] xl:gap-16">
+      <div ref={storyRef} className="container-page mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-12">
         <nav aria-label="On this page" className="hidden lg:block">
           <div className="sticky top-20">
-            <p className="font-number text-xs text-ink-subtle">{number(position)}</p>
-            <p className="mt-1 font-display text-xl leading-tight">{project.title}</p>
-            <p className="eyebrow mt-8 mb-4">On this page</p>
+            <p className="eyebrow mb-4 font-semibold text-ink!">On this page</p>
             <ul className="space-y-1 text-sm">
               {project.sections.map((section) => {
                 return (
-                <li key={section.id} className={section.nested ? 'relative ml-1.5 pl-4' : undefined}>
-                  {section.nested && (
-                    /* A small elbow marking this entry as a sub-section of the one above. It darkens when active. */
-                    <span
-                      aria-hidden="true"
-                      className={`absolute top-1/2 left-0 size-1.5 -translate-y-[0.55rem] rounded-bl-[2px] border-b border-l transition-colors duration-(--duration-ui) ${
-                        activeSection === section.id ? 'border-ink' : 'border-line-strong'
+                  <li key={section.id} className={section.nested ? 'relative ml-1.5 pl-4' : undefined}>
+                    {section.nested && (
+                      /* A small elbow marking this entry as a sub-section of the one above. It darkens when active. */
+                      <span
+                        aria-hidden="true"
+                        className={`absolute top-1/2 left-0 size-1.5 -translate-y-[0.55rem] rounded-bl-[2px] border-b border-l transition-colors duration-(--duration-ui) ${
+                          activeSection === section.id ? 'border-ink' : 'border-line-strong'
+                        }`}
+                      />
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => scrollToId(section.id)}
+                      aria-current={activeSection === section.id ? 'location' : undefined}
+                      className={`group flex min-h-9 items-center gap-2 py-1 text-left transition-colors duration-(--duration-micro) ${
+                        activeSection === section.id ? 'text-ink' : 'text-ink-muted hover:text-ink'
                       }`}
-                    />
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => scrollToId(section.id)}
-                    aria-current={activeSection === section.id ? 'location' : undefined}
-                    className={`group flex min-h-9 items-center gap-2 py-1 text-left transition-colors duration-(--duration-micro) ${
-                      activeSection === section.id ? 'text-ink' : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {/* Top-level entries get a growing dash. Sub-sections keep the same spacing but use their elbow as the marker. */}
-                    <span
-                      aria-hidden="true"
-                      className={`h-px transition-all duration-(--duration-ui) ease-out ${
-                        section.nested
-                          ? 'w-0'
-                          : activeSection === section.id
-                            ? 'bg-gradient-brand w-4'
-                            : 'w-0 bg-line-strong group-hover:w-2'
-                      }`}
-                    />
-                    {section.label ?? section.heading}
-                  </button>
-                </li>
+                    >
+                      {/* Top-level entries get a growing dash. Sub-sections keep the same spacing but use their elbow as the marker. */}
+                      <span
+                        aria-hidden="true"
+                        className={`h-px transition-all duration-(--duration-ui) ease-out ${
+                          section.nested
+                            ? 'w-0'
+                            : activeSection === section.id
+                              ? 'bg-gradient-brand w-4'
+                              : 'w-0 bg-line-strong group-hover:w-2'
+                        }`}
+                      />
+                      {section.label ?? section.heading}
+                    </button>
+                  </li>
                 )
               })}
             </ul>
@@ -123,25 +111,34 @@ export function CaseStudy() {
           </div>
         </nav>
 
-        <div className="min-w-0 space-y-16 lg:space-y-24">
-          {project.confidentiality && (
-            <Reveal
-              as="aside"
-              aria-label="Confidentiality"
-              className="flex gap-4 rounded-lg border border-line bg-surface/60 p-5 text-[0.9375rem] text-ink-muted"
-            >
-              <Lock aria-hidden="true" className="mt-1 size-4 shrink-0" />
-              <p>{project.confidentiality}</p>
+        <div className="min-w-0">
+          <div className="space-y-5 lg:space-y-6">
+            {project.confidentiality && (
+              <Reveal
+                as="aside"
+                aria-label="Confidentiality"
+                className="flex gap-3 rounded-lg border border-line bg-surface/60 px-4 py-3.5 text-[0.9375rem] text-ink-muted"
+              >
+                <Lock aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                <p>{project.confidentiality}</p>
+              </Reveal>
+            )}
+            <ProjectMeta project={project} />
+            <Reveal variant="media">
+              <Media
+                asset={project.hero}
+                priority
+                parallax="zoom"
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                hint={`public/images/projects/${project.slug}/hero.webp`}
+              />
             </Reveal>
-          )}
-          {project.sections.map((section, index) => (
-            <CaseStudySection
-              key={section.id}
-              section={section}
-              index={index}
-              slug={project.slug}
-            />
-          ))}
+          </div>
+          <div className="mt-12 space-y-16 lg:mt-14 lg:space-y-24">
+            {project.sections.map((section, index) => (
+              <CaseStudySection key={section.id} section={section} index={index} slug={project.slug} />
+            ))}
+          </div>
         </div>
       </div>
 

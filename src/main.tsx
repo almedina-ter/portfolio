@@ -1,7 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/inter-tight'
-import '@fontsource/playfair-display/400.css'
 import '@fontsource/montserrat/400.css'
 import '@fontsource/montserrat/500.css'
 import './styles/index.css'

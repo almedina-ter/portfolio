@@ -40,7 +40,7 @@ export function Hero() {
             {site.role}
             {site.location ? ` · ${site.location}` : ''}
           </p>
-          <SplitHeading id="hero-heading" text={site.headline} delay={120} className="mt-6 font-display text-display leading-[1.16]" />
+          <SplitHeading id="hero-heading" text={site.headline} delay={120} className="mt-6 font-sans text-display leading-[0.98] font-normal tracking-[-0.055em]" />
         </div>
         <HeroOrbit className="load-in absolute top-0 right-0 hidden w-[16.5rem] min-[1440px]:block" delay={650} />
       </div>

@@ -29,8 +29,8 @@ export function CaseStudy() {
   const position = publishedProjects.indexOf(project)
   const next = publishedProjects.length > 1 ? publishedProjects[(position + 1) % publishedProjects.length] : null
   const delay = (ms: number) => ({ '--load-delay': `${ms}ms` }) as CSSProperties
-  // Each sentence of the summary sits on its own line.
-  const sentences = (project.summary ?? '').split(/(?<=[.!?])\s+/).filter(Boolean)
+  // The header shows only the first sentence of the summary; cards keep the full text.
+  const sentences = (project.summary ?? '').split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 1)
 
   return (
     <article>

@@ -19,7 +19,7 @@ export function ProjectMeta({ project }: { project: Project }) {
     <>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 sm:flex sm:flex-wrap sm:justify-between sm:gap-x-10">
         {rows.map(([label, value]) => (
-          <div key={label} className="min-w-0">
+          <div key={label} className="min-w-0 sm:pr-4">
             <dt className="eyebrow">{label}</dt>
             <dd className="mt-2 text-[0.9375rem] leading-snug break-words">
               {value.split('\n').map((line, i) =>

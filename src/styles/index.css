@@ -4,7 +4,7 @@
    Change colours, fonts and spacing here; components use these names. */
 @theme {
   --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif;
   --font-number: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
 
   --color-paper: #f5f3ef;
@@ -463,10 +463,9 @@ html.motion #mobile-menu:not([hidden]) .menu-item {
     fill 350ms var(--ease-out) !important;
 }
 
-/* Display type is set tight: a neo-grotesque with very close letter spacing. */
+/* Playfair Display defaults to old-style numerals. Lining figures read better in stats and counters. */
 .font-display {
-  font-weight: 400;
-  letter-spacing: -0.045em;
+  font-feature-settings: 'lnum' 1;
 }
 
 /* Dark logos get a thin gray outline in the dark theme, so they stay visible on the dark page. */

@@ -29,22 +29,23 @@ export function CaseStudy() {
   const position = publishedProjects.indexOf(project)
   const next = publishedProjects.length > 1 ? publishedProjects[(position + 1) % publishedProjects.length] : null
   const delay = (ms: number) => ({ '--load-delay': `${ms}ms` }) as CSSProperties
-  const number = (index: number) => String(index + 1).padStart(2, '0')
-  const subtitle = project.type
+  // Each sentence of the summary sits on its own line.
+  const sentences = (project.summary ?? '').split(/(?<=[.!?])\s+/).filter(Boolean)
 
   return (
     <article>
       <ReadingProgress target={storyRef} />
       <ProjectBar project={project} projects={publishedProjects} />
       <header className="container-page">
-        <div className="mt-6 flex flex-wrap items-center gap-3 load-in">
-          <p className="eyebrow">{subtitle || `Case study ${number(position)}`}</p>
-          <SampleTag show={project.sample === true} />
+        {project.sample === true && (
+          <div className="mt-6 flex flex-wrap items-center gap-3 load-in">
+            <SampleTag />
+          </div>
+        )}
+        <SplitHeading text={project.title} delay={100} className={`${project.sample === true ? 'mt-4' : 'mt-8'} font-display text-title`} />
+        <div className={`mt-4 text-lede load-in ${project.summary ? 'text-ink-muted' : 'text-ink-subtle'}`} style={delay(380)}>
+          {sentences.length ? sentences.map((sentence) => <p key={sentence}>{sentence}</p>) : <p>Description coming soon.</p>}
         </div>
-        <SplitHeading text={project.title} delay={100} className="mt-4 font-display text-title" />
-        <p className={`mt-4 text-lede load-in ${project.summary ? 'text-ink-muted' : 'text-ink-subtle'}`} style={delay(380)}>
-          {project.summary || 'Description coming soon.'}
-        </p>
         <nav
           aria-label="Sections"
           className="-mx-gutter mt-6 overflow-x-auto px-gutter [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
@@ -67,9 +68,7 @@ export function CaseStudy() {
       <div ref={storyRef} className="container-page mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-12">
         <nav aria-label="On this page" className="hidden lg:block">
           <div className="sticky top-20">
-            <p className="font-number text-xs text-ink-subtle">{number(position)}</p>
-            <p className="mt-1 font-display text-xl leading-tight">{project.title}</p>
-            <p className="eyebrow mt-8 mb-4">On this page</p>
+            <p className="eyebrow mb-4 font-semibold text-ink!">On this page</p>
             <ul className="space-y-1 text-sm">
               {project.sections.map((section) => {
                 return (

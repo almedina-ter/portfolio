@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, ChevronLeft } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronLeft } from 'lucide-react'
 import type { Project } from '../content/types'
 import { subscribeScroll } from '../lib/motion'
 
@@ -13,6 +13,7 @@ import { subscribeScroll } from '../lib/motion'
 export function ProjectBar({ project, projects }: { project: Project; projects: Project[] }) {
   const position = projects.indexOf(project)
   const next = projects.length > 1 ? projects[(position + 1) % projects.length] : null
+  const previous = position > 0 ? projects[position - 1] : null
   const ref = useRef<HTMLDivElement>(null)
   const [stuck, setStuck] = useState(false)
 
@@ -64,12 +65,20 @@ export function ProjectBar({ project, projects }: { project: Project; projects: 
           </ol>
         </nav>
 
-        {next && (
-          <Link to={`/work/${next.slug}`} className="btn-secondary min-h-10 shrink-0 gap-2 px-4 text-sm">
-            Next project
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
-        )}
+        <div className="flex shrink-0 items-center gap-2">
+          {previous && (
+            <Link to={`/work/${previous.slug}`} className="btn-secondary min-h-10 gap-2 px-3 text-sm sm:px-4">
+              <ArrowLeft aria-hidden="true" className="size-4" />
+              <span className="sr-only sm:not-sr-only">Previous project</span>
+            </Link>
+          )}
+          {next && (
+            <Link to={`/work/${next.slug}`} className="btn-secondary min-h-10 gap-2 px-4 text-sm">
+              Next project
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          )}
+        </div>
       </div>
     </div>
   )
